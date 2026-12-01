@@ -53,11 +53,12 @@ From the `microduck-velocity` checkout, install the Isaac Lab 3.0.0 revision use
 with the Newton backend and the video extra. The `v3.0.0` tag predates the MicroDuck task.
 
 ```bash
-git clone https://github.com/isaac-sim/IsaacLab.git repo
-git -C repo checkout --detach fa569a5501a36051ac855769f11f8c76f0ac0194
+git clone --no-checkout https://github.com/isaac-sim/IsaacLab.git repo
+GIT_LFS_SKIP_SMUDGE=1 git -C repo checkout --detach fa569a5501a36051ac855769f11f8c76f0ac0194
 (cd repo && uv sync --locked --extra video)
 ```
 
+The MicroDuck task downloads its assets at runtime, so this setup skips Isaac Lab's Git LFS files.
 Start each example below from the `microduck-velocity` checkout. The scripts run from `repo/`
 so `isaaclab` imports resolve.
 
