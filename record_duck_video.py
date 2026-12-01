@@ -136,8 +136,9 @@ def main() -> None:
 
         agent_cfg = cli_args.parse_rsl_rl_cfg(TASK, args_cli)
         runner = OnPolicyRunner(env, to_dict(agent_cfg), log_dir=None, device=device)
-        runner.load(args_cli.checkpoint)
         policy = runner.get_inference_policy(device=device)
+        checkpoint_data = torch.load(args_cli.checkpoint, map_location="cpu", weights_only=True)
+        policy.load_state_dict(checkpoint_data["actor_state_dict"])
 
         command = torch.tensor(
             [args_cli.forward_speed, 0.0, args_cli.yaw_rate], device=device, dtype=torch.float
