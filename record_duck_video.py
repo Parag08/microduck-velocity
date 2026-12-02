@@ -159,7 +159,7 @@ def main() -> None:
         target_offset = torch.tensor(args_cli.lookat, device=device)
 
         def follow() -> None:
-            root = env.unwrapped.scene["robot"].data.root_pos_w[0]
+            root = env.unwrapped.scene["robot"].data.root_pos_w.torch[0]
             eye = (root + offset).tolist()
             target = (root + target_offset).tolist()
             viz.set_camera_view(eye, target)
