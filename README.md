@@ -115,8 +115,10 @@ Headless: `--width/--height` (default 1280×720), `--fps` (default 50, matching 
 `--eye/--lookat/--focal_length` for the camera, `--no_follow` to keep it fixed. Frames come from a headless
 `newton_gl` visualizer, so no window and no display are needed.
 
-Both scripts check that `--checkpoint` points to an existing file before starting the simulator. Run either
-with `--help` for the full flag list (it includes Isaac Lab's launcher and rsl_rl flags).
+Both scripts check that `--checkpoint` points to an existing file before starting the simulator. Use a
+standard RSL-RL `model_*.pt` from a trusted source, not an exported policy. Both scripts use PyTorch's
+weights-only loader and restore only the actor state for inference. Run either with `--help` for the
+full flag list (it includes Isaac Lab's launcher and rsl_rl flags).
 
 ## Next steps
 

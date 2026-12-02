@@ -101,8 +101,9 @@ class DuckDriver:
         self.env = RslRlVecEnvWrapper(ManagerBasedRLEnv(cfg=env_cfg))
         self.device = self.env.unwrapped.device
         runner = OnPolicyRunner(self.env, to_dict(agent_cfg), log_dir=None, device=self.device)
-        runner.load(checkpoint)
         self.policy = runner.get_inference_policy(device=self.device)
+        checkpoint_data = torch.load(checkpoint, map_location="cpu", weights_only=True)
+        self.policy.load_state_dict(checkpoint_data["actor_state_dict"])
 
         self._viewers = [
             v
