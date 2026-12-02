@@ -70,6 +70,23 @@ uv run isaaclab train --rl_library rsl_rl --task IsaacContrib-Velocity-Flat-Micr
 The PPO config asks for 50,000 iterations; the run behind these clips was stopped by hand at 7,638
 (~41,400 steps/s, 0.60 s/iteration on an 8 GB RTX 3070 Laptop). Checkpoints land every 250 iterations.
 
+## Runtime security updates
+
+On the tested Isaac Lab revision (`fa569a5`), apply these compatible security updates from inside
+your Isaac Lab checkout after setup:
+
+```bash
+uv sync --extra video \
+  --upgrade-package 'certifi==2026.11.20' \
+  --upgrade-package 'gitpython==3.2.1' \
+  --upgrade-package 'hydra-core==1.4.0rc3' \
+  --upgrade-package 'werkzeug==3.1.9'
+```
+
+This updates the local environment and its Isaac Lab lockfile. It is a partial update: the
+fixed releases of FileLock, IDNA, Pillow, Requests, and setuptools conflict with this revision's
+upstream dependency requirements. Recheck the update before using it on another Isaac Lab revision.
+
 ## Drive
 
 ```bash
