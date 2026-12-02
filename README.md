@@ -49,20 +49,24 @@ walks, it does not track accurately, and it has not learned to stand still (see 
 
 ## Setup
 
-Isaac Lab 3.0.0 with the Newton backend, plus the video extra:
+From the `microduck-velocity` checkout, install the Isaac Lab 3.0.0 revision used for this run,
+with the Newton backend and the video extra. The `v3.0.0` tag predates the MicroDuck task.
 
 ```bash
-git clone https://github.com/isaac-sim/IsaacLab.git   # v3.0.0
-cd IsaacLab && uv sync --extra video                   # moviepy is what writes the mp4
+git clone --no-checkout https://github.com/isaac-sim/IsaacLab.git repo
+GIT_LFS_SKIP_SMUDGE=1 git -C repo checkout --detach fa569a5501a36051ac855769f11f8c76f0ac0194
+(cd repo && uv sync --locked --extra video)
 ```
 
-These scripts live outside the clone and are run from inside it so `isaaclab` imports resolve.
+The MicroDuck task downloads its assets at runtime, so this setup skips Isaac Lab's Git LFS files.
+Start each example below from the `microduck-velocity` checkout. The scripts run from `repo/`
+so `isaaclab` imports resolve.
 
 ## Train
 
 ```bash
-cd ~/IsaacLab
-uv run isaaclab train --rl_library rsl_rl --task IsaacContrib-Velocity-Flat-MicroDuck \
+cd repo
+uv run --locked isaaclab train --rl_library rsl_rl --task IsaacContrib-Velocity-Flat-MicroDuck \
   --num_envs 1024 --logger tensorboard
 # artifacts: logs/rsl_rl/microduck_velocity_flat/<timestamp>/
 ```
@@ -90,8 +94,8 @@ upstream dependency requirements. Recheck the update before using it on another 
 ## Drive
 
 ```bash
-cd ~/IsaacLab
-DISPLAY=:0 PYGLFW_LIBRARY_VARIANT=x11 uv run python ../duck_drive.py \
+cd repo
+DISPLAY=:0 PYGLFW_LIBRARY_VARIANT=x11 uv run --locked python ../duck_drive.py \
   --checkpoint logs/rsl_rl/microduck_velocity_flat/2026-10-27_14-41-49/model_7500.pt \
   --num_envs 2 --log_every 20
 ```
@@ -102,8 +106,8 @@ required on a Wayland desktop, otherwise newton_gl dies with `undefined symbol: 
 ## Record a clip
 
 ```bash
-cd ~/IsaacLab
-uv run python ../record_duck_video.py --checkpoint <model.pt> \
+cd repo
+uv run --locked python ../record_duck_video.py --checkpoint <model.pt> \
   --out ../media --name duck_trained --steps 500 --forward_speed 0.3
 ```
 
