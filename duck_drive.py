@@ -116,17 +116,10 @@ class DuckDriver:
                 "Use --auto, or run with a display.",
                 flush=True,
             )
-        self._keys_down: set[str] = set()
         self._manual_command = torch.zeros(3, device=self.device)
 
     def _key_down(self, key: str) -> bool:
         return any(v.is_key_down(key) for v in self._viewers)
-
-    def _key_pressed(self, key: str) -> bool:
-        is_down = self._key_down(key)
-        was_down = key in self._keys_down
-        self._keys_down.add(key) if is_down else self._keys_down.discard(key)
-        return is_down and not was_down
 
     def command_from_keys(self) -> torch.Tensor:
         """Map held keys to a (vx, vy, wz) command in the task's own units."""
